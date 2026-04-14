@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Практична робота 8: Робота з DOM</title>
+    <style>
+        body { background: #0f172a; color: #f8fafc; font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .widget-box { background: #1e293b; padding: 30px; border-radius: 15px; border: 2px dashed #38bdf8; text-align: center; }
+        .result { margin-top: 20px; font-family: monospace; color: #38bdf8; font-size: 1.2rem; background: #000; padding: 10px; border-radius: 8px; }
+        h1 { font-size: 1.2rem; color: #94a3b8; }
+    </style>
+</head>
+<body>
+
+    <div class="widget-box">
+        <h1>Елемент з атрибутом:</h1>
+        <div data-widget-name="menu">Виберіть жанр</div>
+        
+        <div class="result" id="output">Значення атрибута: ...</div>
+    </div>
+
+    <script>
+        // 1. Знаходимо елемент за допомогою селектора атрибута
+        const widget = document.querySelector('[data-widget-name]');
+
+        // 2. Читаємо значення атрибута (два способи):
+        // Спосіб А: через dataset (сучасний)
+        const nameA = widget.dataset.widgetName; 
+        
+        // Спосіб Б: через getAttribute (класичний)
+        const nameB = widget.getAttribute('data-widget-name');
+
+        // Виводимо результат на сторінку та в консоль
+        console.log("Значення віджета:", nameA);
+        document.getElementById('output').innerText = `Значення атрибута: ${nameA}`;
+    </script>
+
+</body>
+</html>
